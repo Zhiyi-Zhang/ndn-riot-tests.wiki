@@ -16,13 +16,13 @@ Example:
                  -----------------------------------------------------------
                 | Name:   /ucla/cs/397/sensor-bedroom/temperature/query/v3  |
                 |-----------------------------------------------------------|
-                |   Content:                                                |
+                | Content:                                                  |
                 |           /read/celsius                                   |
                 |           /read/fahrenheit                                |
                 |           /root/reboot                                    |
                 |           /root/mode/sleep                                |
                 |-----------------------------------------------------------|
-                |   Signature:                                              |
+                | Signature:                                                |
                 |           by CKpri                                        |
                  -----------------------------------------------------------
 ```
