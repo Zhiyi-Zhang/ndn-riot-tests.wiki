@@ -23,4 +23,4 @@ Deployment
 * [[Demo Application]]
 
 Issues
-* [[Current Issues and Future Work]]]
+* [[Current Issues and Future Work]]
