@@ -9,10 +9,8 @@ Protocols:
 * [[Service Discovery Protocol]]
 * [[Access Control Protocol]]
 
-Parameters:
-* [[Identities Allocation and Application]]
+Specification:
 * [[Service discovery Metadata]]
-* [[Access Control Options]]
 
 Configuration
 * [[Controller Configuration Sample]]
@@ -22,5 +20,7 @@ Configuration
 Deployment
 * [[Demo Application]]
 
-Issues
-* [[Current Issues and Future Work]]
+Issues and Future Works
+* [[Current Issues]]
+* [[Identities Allocation and Application]]
+* [[Access Control Scheme]]
