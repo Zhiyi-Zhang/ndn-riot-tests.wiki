@@ -1,4 +1,4 @@
-Contents
+Documentation Set
 ========
 
 Instructions
@@ -25,7 +25,7 @@ To configure a Access Controller on RIOT OS, check [access-control/controller-ac
 
 To configure a normal node on RIOT OS, check [examples](https://github.com/Zhiyi-Zhang/ndn-riot-tests/tree/master/examples)
 
-Module Demos
+Fuctionalities
 =======================
 To understand each demo's functionality and how they work, check corresponding folder names in this repo
 
