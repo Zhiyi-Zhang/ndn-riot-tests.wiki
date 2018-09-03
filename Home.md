@@ -15,7 +15,6 @@ Specification:
 Configuration
 * [[Controller Configuration Sample]]
 * [[Node Configuration Sample]]
-* [[Forwarder Configuration Sample]]
 
 Deployment
 * [[Demo Application]]
