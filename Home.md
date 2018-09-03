@@ -23,4 +23,3 @@ Deployment
 Issues and Future Works
 * [[Current Issues]]
 * [[Identities Allocation and Application]]
-* [[Access Control Scheme]]
