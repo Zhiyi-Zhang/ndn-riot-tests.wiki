@@ -4,45 +4,44 @@ IoT Package Bootstrapping Protocol Design
 Overview
 --------
 The bootstrapping module provides applications an automatic way of bootstrapping.
-Based on a pre-shared secret (e.g., by scanning a QR code), the security bootstrapping enables an IoT device/application to 
-* install the certificate of the controller as a trust anchor 
+Based on a pre-shared secret (e.g., by scanning a QR code), the security bootstrapping enables an IoT device/application to
+* install the certificate of the controller as a trust anchor
 * obtain a certified name linked to a certificate signed by the controller.
 
 A new device who want to join the network should have at least one pair of bootstrap key. At the beginning of bootstrap, the new coming device should broadcast a interest started with /ndn/sign-on, appended with the digest of BKpub, and a Diffie Hellman key bits.
-In this part, considering the time limtation of bootstrap, we use four smaller bits size Diffie Hellman, 64bits for each part, to assembly a token to guarantee the security. Although this break down in key bits size will impair the strength of cryptographic operation, given that IoT devices, generally have lifetime shorter than ten years, this tradeoff is reasonable. 
+In this part, considering the time limitation of bootstrap, we use four smaller bits size Diffie Hellman, 64bits for each part, to assembly a token to guarantee the security. Although this break down in key bits size will impair the strength of cryptographic operation, given that IoT devices, generally have lifetime shorter than ten years, this tradeoff is reasonable.
 
 ```
            bootstrapping requester                                                     controller
                      |                /ndn/sign-on/{digest of Parameter}                    |
-                     |                       Parameter: {token}                             |
+                     |               Parameter: {SHA256(BKpub)}, {token-1}                  |
                      |                          Sig by BKpri                                |
-                     | -------------------------------------------------------------------> |  
+                     | -------------------------------------------------------------------> |
                      |                                                                      |
-                     |                                               search BKpub by digest list, verify signature, 
-                     |                                             generate HMAC key by using Diffie Hellman on token
+                     |                                               search BKpub by digest list, verify signature,
+                     |                                              generate HMAC key TSK with DH on token-1, token-2
                      |                                                                      |
-                     |                                                                      |
-                     |          Data: {anchor certificate}, {token}, {sig by HMAC}          |
+                     |    Data: {anchor cert}, {SHA256(BKpub*2)}, {token-2}, {sig by HMAC}  |
                      | <------------------------------------------------------------------- |
                      |                                                                      |
-          generate HMAC from token,                                                         |
+          generate TSK from token,                                                          |
             verify HMAC signature                                                           |
          install anchor certificate                                                         |
-    learn home prefix from anchor cert                                                      | 
+    learn home prefix from anchor cert                                                      |
                      |                                                                      |
-           Select one pair of CK                                                            |
+                Obtain CK                                                                   |
                      |                                                                      |
                      |             /{home prefix}/cert/{digest of Parameter}                |
                      |                 Parameter: {SHA256(BKpub)}, {CKpub}                  |
                      |                           sig by HMAC                                |
                      | -------------------------------------------------------------------> |
                      |                                                                      |
-                     |                                                              verify signature, 
+                     |                                                              verify signature,
                      |                                                            allocate identities,
                      |                                                           sign Communication Cert
                      |                                                                      |
                      |                                                                      |
-                     |       Data: {Communicaiton Cert signed by AKpri}, {sig by HMAC}      |                           
+                     |       Data: {Communicaiton Cert signed by AKpri}, {sig by HMAC}      |
                      | <------------------------------------------------------------------- |
                      |                                                                      |
                      |                                                                      |
@@ -54,4 +53,4 @@ In this part, considering the time limtation of bootstrap, we use four smaller b
 ```
 ### Identity Application
 --------------------------
-Basically, an anchor signed certificate is the end of bootstrapping, device can extract home prefix and anchor cert from the second round response. However, a device who may need several identities to completely utilize its functionalities should bootstrap many times, each time applying for one certificate for one identity. 
+Basically, an anchor signed certificate is the end of bootstrapping, device can extract home prefix and anchor cert from the second round response. However, a device who may need several identities to completely utilize its functionalities should bootstrap many times, each time applying for one certificate for one identity.
