@@ -1,9 +1,8 @@
 IoT Package Service Discovery Metadata
 =================
 
-Metadata in this query response have two formats
+Metadata in this query response has formatw
 - Data packets with names directly TLV encoded in content 
-- Prefixes with placeholders (for variables) in it, and a placeholder description block following to demonstrate valid value types and ranges 
 
 Directly Encoded Subprefixes
 -------------
@@ -50,18 +49,3 @@ Query Response Packets
                 |           by CKpri                                        |
                  -----------------------------------------------------------
 ```
-
-Description TLV Block Format
--------------
-Description block supports four variable types description 
-- uint8_t
-- uint16_t
-- uint32_t 
-- uint64_t
-
-```
-                 -------------------------------------------------------------------
-                |  VARIABLE TYPE |  VARIABLE LOWER LIMIT  |  VARIALBLE UPPER LIMIT  |
-                 -------------------------------------------------------------------
-```
-Variable lower limit and upper limit are encoded in variable assigned type
