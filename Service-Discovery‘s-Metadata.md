@@ -2,7 +2,7 @@ IoT Package Service Discovery Metadata
 =================
 
 Metadata in this query response has formatw
-- Data packets with names directly TLV encoded in content 
+- Data packets with subprefixes directly name TLV encoded in content 
 
 Directly Encoded Subprefixes
 -------------
